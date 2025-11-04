@@ -1,0 +1,47 @@
+@media print {
+    /* 1. Nasconde gli elementi interattivi e di navigazione (tutto ciò che ha classe 'no-print' o è un pulsante/allerta) */
+    .no-print, .btn, .alert {
+        display: none !important;
+    }
+    
+    /* 2. Resetta l'impaginazione per la stampa */
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        font-size: 10pt;
+        background-color: #fff !important; /* Forza sfondo bianco per risparmio inchiostro */
+    }
+    
+    /* Rimuove l'ombra dal contenitore principale e usa tutto lo spazio della pagina */
+    .container {
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+    
+    /* 3. Stili Tabella per la Stampa */
+    
+    /* Forza bordi visibili per tutte le celle e intestazioni (critico per la stampa) */
+    .table-bordered, .table-bordered th, .table-bordered td {
+        border: 1px solid #000 !important;
+    }
+    
+    /* Forzatura colori: usa un grigio scuro per l'intestazione e colori leggibili */
+    .table-dark {
+        background-color: #ddd !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact; /* Forzatura colore per stampa */
+    }
+
+    /* Colori leggibili per lo stato della riga */
+    .ritardo {
+        color: #dc3545 !important; /* Rosso per ritardo */
+        -webkit-print-color-adjust: exact;
+    }
+    .pagato {
+        color: #198754 !important; /* Verde per pagato */
+        -webkit-print-color-adjust: exact;
+    }
+}
